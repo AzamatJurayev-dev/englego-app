@@ -1,0 +1,46 @@
+Word audio fayllarni shu papkaga joylang.
+
+Misollar:
+- one.mp3
+- two.mp3
+- letter_a.mp3
+- letter_b.mp3
+- letter_c.mp3
+- letter_d.mp3
+- letter_e.mp3
+- letter_f.mp3
+- letter_g.mp3
+- letter_h.mp3
+- letter_i.mp3
+- letter_j.mp3
+- letter_k.mp3
+- letter_l.mp3
+- letter_m.mp3
+- letter_n.mp3
+- letter_o.mp3
+- letter_p.mp3
+- letter_q.mp3
+- letter_r.mp3
+- letter_s.mp3
+- letter_t.mp3
+- letter_u.mp3
+- letter_v.mp3
+- letter_w.mp3
+- letter_x.mp3
+- letter_y.mp3
+- letter_z.mp3
+- three.mp3
+- four.mp3
+- five.mp3
+- six.mp3
+- seven.mp3
+- eight.mp3
+- nine.mp3
+- ten.mp3
+- dog.mp3
+- cat.mp3
+- rabbit.mp3
+- horse.mp3
+- lion.mp3
+- elephant.mp3
+- apple.mp3

@@ -1,18 +1,10 @@
-import { Link, Stack } from 'expo-router';
-import { View } from 'react-native';
-import { Text } from '@/components/ui/text';
+import { EmptyState } from '@/src/components/ui/empty-state';
+import { ScreenContainer } from '@/src/components/ui/screen-container';
 
 export default function NotFoundScreen() {
   return (
-    <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
-      <View>
-        <Text>This screen doesn't exist.</Text>
-
-        <Link href="/">
-          <Text>Go to home screen!</Text>
-        </Link>
-      </View>
-    </>
+    <ScreenContainer>
+      <EmptyState title="Sahifa topilmadi" subtitle="Keling, bosh sahifaga qaytib boshqa bo'limni ochamiz." />
+    </ScreenContainer>
   );
 }

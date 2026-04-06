@@ -1,73 +1,127 @@
-# Minimal Template
+# Englego
 
-This is a [React Native](https://reactnative.dev/) project built with [Expo](https://expo.dev/) and [React Native Reusables](https://reactnativereusables.com).
+Englego is a fully offline English learning mobile app for young Uzbek-speaking children. The interface is in Uzbek, while the educational content focuses on beginner English vocabulary taught through short lessons, visual flashcards, and mini-games.
 
-It was initialized using the following command, then the `Minimal (Nativewind)` template was selected when prompted:
+## Setup
+
+The project was initialized from the React Native Reusables CLI:
 
 ```bash
 npx @react-native-reusables/cli@latest init
 ```
 
-## Getting Started
-
-To run the development server:
+Run the app locally:
 
 ```bash
-    npm run dev
-    # or
-    yarn dev
-    # or
-    pnpm dev
-    # or
-    bun dev
+npm install
+npm run dev
 ```
 
-This will start the Expo Dev Server. Open the app in:
-
-- **iOS**: press `i` to launch in the iOS simulator _(Mac only)_
-- **Android**: press `a` to launch in the Android emulator
-- **Web**: press `w` to run in a browser
-
-You can also scan the QR code using the [Expo Go](https://expo.dev/go) app on your device. This project fully supports running in Expo Go for quick testing on physical devices.
-
-## Adding components
-
-You can add more reusable components using the CLI:
+Useful commands:
 
 ```bash
-npx react-native-reusables/cli@latest add [...components]
+npm run android
+npm run ios
+npm run web
+npm run typecheck
 ```
 
-> e.g. `npx react-native-reusables/cli@latest add input textarea`
+## Stack
 
-If you don't specify any component names, you'll be prompted to select which components to add interactively. Use the `--all` flag to install all available components at once.
+- React Native with Expo Router
+- TypeScript
+- Zustand for app state orchestration
+- AsyncStorage for lightweight local flags and settings
+- SQLite via `expo-sqlite` for progress, sessions, rewards, and dashboard stats
 
-## Project Features
+## MVP Features
 
-- ⚛️ Built with [Expo Router](https://expo.dev/router)
-- 🎨 Styled with [Tailwind CSS](https://tailwindcss.com/) via [Nativewind](https://www.nativewind.dev/)
-- 📦 UI powered by [React Native Reusables](https://github.com/founded-labs/react-native-reusables)
-- 🚀 New Architecture enabled
-- 🔥 Edge to Edge enabled
-- 📱 Runs on iOS, Android, and Web
+- Uzbek-first child-friendly navigation and copy
+- Splash and onboarding flow
+- Home, category list, lesson details, learn mode
+- Config-driven mini-games:
+  - `multiple_choice`
+  - `match_pairs`
+  - `word_builder`
+- Local rewards: stars, coins, badges, unlocks
+- Progress screen and parent dashboard
+- Settings with beginner/help toggles and local reset
 
-## Learn More
+## Folder Structure
 
-To dive deeper into the technologies used:
+```text
+app/                         Expo Router entry routes
+src/
+  app/
+    providers/              Root providers
+    theme/                  Tokens and navigation theme
+  components/
+    common/                 Shared visual helpers
+    game/                   Reusable mini-game components
+    ui/                     Design system primitives
+  constants/                Uzbek UI copy constants
+  data/
+    assets-map/             Placeholder asset registry strategy
+    json/                   Static offline learning content + configs
+  database/
+    repositories/           SQLite query layer
+    seeds/                  Achievement seeds
+    services/               DB initialization
+  features/
+    splash/
+    onboarding/
+    home/
+    categories/
+    lessons/
+    learn/
+    games/
+    results/
+    progress/
+    parent-dashboard/
+    settings/
+  services/
+    storage/                AsyncStorage helpers
+  stores/                   Zustand app store
+  types/                    Domain types
+  utils/                    Content/game helpers
+```
 
-- [React Native Docs](https://reactnative.dev/docs/getting-started)
-- [Expo Docs](https://docs.expo.dev/)
-- [Nativewind Docs](https://www.nativewind.dev/)
-- [React Native Reusables](https://reactnativereusables.com)
+## Offline Data Model
 
-## Deploy with EAS
+Static content lives in [`src/data/json/content.ts`](/c:/Users/user/WebstormProjects/englego-app/src/data/json/content.ts) and [`src/data/json/game-configs.ts`](/c:/Users/user/WebstormProjects/englego-app/src/data/json/game-configs.ts).
 
-The easiest way to deploy your app is with [Expo Application Services (EAS)](https://expo.dev/eas).
+Local persistent data is split into:
 
-- [EAS Build](https://docs.expo.dev/build/introduction/)
-- [EAS Updates](https://docs.expo.dev/eas-update/introduction/)
-- [EAS Submit](https://docs.expo.dev/submit/introduction/)
+- AsyncStorage:
+  - onboarding completion
+  - sound/music settings
+  - beginner/help mode
+  - child profile name
+- SQLite:
+  - lesson progress
+  - game sessions
+  - total rewards and counters
+  - achievements
+  - parent dashboard aggregates
 
----
+## Adding New Categories or Lessons
 
-If you enjoy using React Native Reusables, please consider giving it a ⭐ on [GitHub](https://github.com/founded-labs/react-native-reusables). Your support means a lot!
+1. Add a category entry to [`src/data/json/content.ts`](/c:/Users/user/WebstormProjects/englego-app/src/data/json/content.ts).
+2. Add one or more lessons with `categoryId`, `vocabularyIds`, and recommended game types.
+3. Add vocabulary items for each lesson.
+4. Add or reuse an asset key in [`src/data/assets-map/asset-registry.ts`](/c:/Users/user/WebstormProjects/englego-app/src/data/assets-map/asset-registry.ts).
+5. The home, category, learn, and game flows will automatically pick up the new content.
+
+## Swapping Placeholder Assets Later
+
+Right now the app uses a local asset registry with generated placeholder illustration blocks. To replace them with real artwork later:
+
+1. Put real files into `src/assets/images`, `src/assets/audio`, or `src/assets/icons`.
+2. Update the asset registry to map each asset key to a real local `require(...)` or a richer metadata object.
+3. Keep the same asset keys in lessons and vocabulary data so screens do not need rewrites.
+
+## Notes
+
+- The app is intentionally backend-free and offline-first.
+- Audio buttons are wired for future local asset support, but the starter MVP currently uses placeholder audio states.
+- The game engine is config-driven so new game types can be added by extending the renderer map and config list.
